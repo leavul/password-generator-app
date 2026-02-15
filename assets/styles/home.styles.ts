@@ -19,10 +19,14 @@ const homeStyles = StyleSheet.create({
         marginTop: 20,
         marginHorizontal: 18
     },
-    passwordContainer: {
+    passwordSection: {
+        height: 40,
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center'
+        alignItems: 'center',
+        gap: 32,
+    },
+    passwordTextContainer: {
+        flex: 1,
     },
     passwordText: {
         fontSize: 28,
