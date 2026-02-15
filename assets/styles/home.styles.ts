@@ -15,8 +15,8 @@ const homeStyles = StyleSheet.create({
     section: {
         backgroundColor: appTheme.surface,
         paddingVertical: 24,
-        paddingHorizontal: 16,
-        marginTop: 16,
+        paddingHorizontal: 20,
+        marginTop: 20,
         marginHorizontal: 18
     },
     passwordContainer: {
@@ -25,7 +25,108 @@ const homeStyles = StyleSheet.create({
     },
     passwordText: {
         fontSize: 24,
+        fontWeight: '700',
         color: appTheme.text
+    },
+    lengthSection: {
+        gap: 12
+    },
+    lengthHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between'
+    },
+    lengthTitle: {
+        fontSize: 20,
+        color: appTheme.text
+    },
+    lengthNumber: {
+        fontSize: 24,
+        fontWeight: '700',
+        color: appTheme.primary
+    },
+    optionsSection: {
+        marginVertical: 24,
+        gap: 20
+    },
+    optionContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 24
+    },
+    checkBox: {
+        width: 25,
+        height: 25,
+        borderWidth: 3,
+        borderColor: appTheme.text
+    },
+    enabledBox: {
+        backgroundColor: appTheme.primary,
+        borderColor: appTheme.primary,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    optionText: {
+        fontSize: 20,
+        color: appTheme.text
+    },
+    strengthSection: {
+        paddingVertical: 24,
+        paddingHorizontal: 20,
+        marginTop: 20,
+        backgroundColor: appTheme.background,
+    },
+    strengthHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    strengthTitle: {
+        color: appTheme.textMuted,
+        fontSize: 16,
+        fontWeight: '700',
+    },
+    strengthRight: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+    },
+    strengthText: {
+        color: appTheme.text,
+        fontSize: 18,
+        fontWeight: '700',
+    },
+    barContainer: {
+        flexDirection: 'row',
+        gap: 8,
+    },
+    bar: {
+        height: 30,
+        width: 13,
+        borderWidth: 3,
+        borderColor: appTheme.text
+    },
+    completedBar: {
+        backgroundColor: appTheme.warning,
+        borderColor: appTheme.warning
+    },
+    btn: {
+        width: '100%',
+        backgroundColor: appTheme.primary,
+        marginTop: 24,
+        paddingVertical: 24,
+        paddingHorizontal: 20,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    btnContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 18,
+    },
+    btnText: {
+        color: appTheme.background,
+        fontSize: 18,
+        fontWeight: '700',
     },
     appText: {}
 
