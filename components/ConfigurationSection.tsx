@@ -1,20 +1,42 @@
 import { appTheme } from '@/assets/styles/appTheme';
 import homeStyles from '@/assets/styles/home.styles';
-import { FontAwesome5, Fontisto } from '@expo/vector-icons';
+import { Fontisto } from '@expo/vector-icons';
 import Slider from '@react-native-community/slider';
-import { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import AppText from './ui/AppText';
 
-export default function ConfigurationSection() {
+interface ConfigurationSectionProps {
+    characterLength: number
+    onChangeCharacterLength: (number: number) => void
 
-    const [characterLength, setCharacterLength] = useState(12)
+    includeUppercase: boolean
+    toggleIncludeUppercase: () => void
 
-    const [includeUppercase, setIncludeUppercase] = useState(true)
-    const [includeLowercase, setIncludeLowercase] = useState(true)
-    const [includeNumbers, setIncludeNumbers] = useState(true)
-    const [includeSymbols, setIncludeSymbols] = useState(false)
+    includeLowercase: boolean
+    toggleIncludeLowercase: () => void
 
+    includeNumbers: boolean
+    toggleIncludeNumbers: () => void
+
+    includeSymbols: boolean
+    toggleIncludeSymbols: () => void
+}
+export default function ConfigurationSection({
+    characterLength,
+    onChangeCharacterLength,
+
+    includeUppercase,
+    toggleIncludeUppercase,
+
+    includeLowercase,
+    toggleIncludeLowercase,
+
+    includeNumbers,
+    toggleIncludeNumbers,
+
+    includeSymbols,
+    toggleIncludeSymbols,
+}: ConfigurationSectionProps) {
     const RenderCheckBox = ({
         label,
         isEnabled,
@@ -25,7 +47,7 @@ export default function ConfigurationSection() {
         onPress: () => void
     }) => (
         < View style={homeStyles.optionContainer} >
-            <TouchableOpacity onPress={onPress}>
+            <TouchableOpacity activeOpacity={0.6} onPress={onPress}>
                 <View style={[homeStyles.checkBox, isEnabled && homeStyles.enabledBox]}>
                     {isEnabled && (
                         <Fontisto name="check" size={13} color={appTheme.background} />
@@ -54,7 +76,7 @@ export default function ConfigurationSection() {
                     maximumTrackTintColor={appTheme.background}
                     thumbTintColor={appTheme.text}
                     value={characterLength}
-                    onValueChange={setCharacterLength}
+                    onValueChange={onChangeCharacterLength}
                 />
             </View>
 
@@ -64,36 +86,28 @@ export default function ConfigurationSection() {
                 <RenderCheckBox
                     label='Include Uppercase Letters'
                     isEnabled={includeUppercase}
-                    onPress={() => {
-                        setIncludeUppercase((prv) => !prv)
-                    }}
+                    onPress={toggleIncludeUppercase}
                 />
 
                 {/* include lowercase option */}
                 <RenderCheckBox
                     label='Include Lowercase Letters'
                     isEnabled={includeLowercase}
-                    onPress={() => {
-                        setIncludeLowercase((prv) => !prv)
-                    }}
+                    onPress={toggleIncludeLowercase}
                 />
 
                 {/* include numbers option */}
                 <RenderCheckBox
                     label='Include Numbers'
                     isEnabled={includeNumbers}
-                    onPress={() => {
-                        setIncludeNumbers((prv) => !prv)
-                    }}
+                    onPress={toggleIncludeNumbers}
                 />
 
                 {/* include symbols option */}
                 <RenderCheckBox
                     label='Include Symbols'
                     isEnabled={includeSymbols}
-                    onPress={() => {
-                        setIncludeSymbols((prv) => !prv)
-                    }}
+                    onPress={toggleIncludeSymbols}
                 />
             </View>
             {/* strength section */}
@@ -111,16 +125,6 @@ export default function ConfigurationSection() {
                     </View>
                 </View>
             </View>
-
-            {/* generate button */}
-            <TouchableOpacity onPress={() => { }}>
-                <View style={homeStyles.btn}>
-                    <View style={homeStyles.btnContent}>
-                        <AppText style={homeStyles.btnText}>GENERATE</AppText>
-                        <FontAwesome5 name="arrow-right" size={16} color={appTheme.background} />
-                    </View>
-                </View>
-            </TouchableOpacity >
         </View >
     )
 }

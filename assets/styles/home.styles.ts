@@ -32,6 +32,9 @@ const homeStyles = StyleSheet.create({
         fontSize: 28,
         color: appTheme.text
     },
+    emptyPasswordText: {
+        color: appTheme.textMuted
+    },
     lengthSection: {
         gap: 12
     },
@@ -65,7 +68,7 @@ const homeStyles = StyleSheet.create({
     },
     enabledBox: {
         backgroundColor: appTheme.primary,
-        borderColor: appTheme.primary,
+        borderWidth: 0,
         justifyContent: 'center',
         alignItems: 'center'
     },
@@ -111,10 +114,13 @@ const homeStyles = StyleSheet.create({
         backgroundColor: appTheme.warning,
         borderColor: appTheme.warning
     },
+    generatePasswordSection: {
+        marginTop: 0,
+        paddingTop: 0
+    },
     btn: {
         width: '100%',
         backgroundColor: appTheme.primary,
-        marginTop: 24,
         paddingVertical: 20,
         paddingHorizontal: 20,
         justifyContent: 'center',
