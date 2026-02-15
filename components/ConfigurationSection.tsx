@@ -37,6 +37,64 @@ export default function ConfigurationSection({
     includeSymbols,
     toggleIncludeSymbols,
 }: ConfigurationSectionProps) {
+    const enabledOptionsCount = [
+        includeUppercase,
+        includeLowercase,
+        includeNumbers,
+        includeSymbols,
+    ].filter(Boolean).length
+
+    interface StrengthConfig { label: string, filledBars: number, barColor: string }
+
+    const getStrengthConfig = (): StrengthConfig => {
+        if (enabledOptionsCount === 0) {
+            return {
+                label: "",
+                filledBars: 0,
+                barColor: 'transparent'
+            }
+        }
+
+        let score = 0
+        if (characterLength >= 8) score += 1
+        if (characterLength >= 12) score += 1
+        if (characterLength >= 16) score += 1
+
+        score += enabledOptionsCount
+
+        if (score <= 2) {
+            return {
+                label: "TOO WEAK!",
+                filledBars: 1,
+                barColor: appTheme.danger,
+            }
+        }
+
+        if (score <= 4) {
+            return {
+                label: "WEAK",
+                filledBars: 2,
+                barColor: appTheme.warning,
+            }
+        }
+
+        if (score <= 5) {
+            return {
+                label: "MEDIUM",
+                filledBars: 3,
+                barColor: appTheme.warning,
+            }
+        }
+
+        return {
+            label: "STRONG",
+            filledBars: 4,
+            barColor: appTheme.success,
+        }
+    }
+
+    const strengthConfig: StrengthConfig = getStrengthConfig()
+
     const RenderCheckBox = ({
         label,
         isEnabled,
@@ -115,12 +173,19 @@ export default function ConfigurationSection({
                 <View style={homeStyles.strengthHeader}>
                     <AppText style={homeStyles.strengthTitle}>STRENGTH:</AppText>
                     <View style={homeStyles.strengthRight}>
-                        <AppText style={homeStyles.strengthText}>MEDIUM</AppText>
+                        <AppText style={homeStyles.strengthText}>{strengthConfig.label}</AppText>
                         <View style={homeStyles.barContainer}>
-                            <View style={[homeStyles.bar, homeStyles.completedBar]} />
-                            <View style={[homeStyles.bar, homeStyles.completedBar]} />
-                            <View style={[homeStyles.bar, homeStyles.completedBar]} />
-                            <View style={homeStyles.bar} />
+                            {[0, 1, 2, 3].map((barIndex) => (
+                                <View
+                                    key={barIndex}
+                                    style={[
+                                        homeStyles.bar,
+                                        barIndex < strengthConfig.filledBars && {
+                                            backgroundColor: strengthConfig.barColor, borderColor: strengthConfig.barColor
+                                        }
+                                    ]}
+                                />
+                            ))}
                         </View>
                     </View>
                 </View>

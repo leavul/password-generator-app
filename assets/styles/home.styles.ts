@@ -69,6 +69,7 @@ const homeStyles = StyleSheet.create({
     enabledBox: {
         backgroundColor: appTheme.primary,
         borderWidth: 0,
+        borderColor: 'transparent',
         justifyContent: 'center',
         alignItems: 'center'
     },
@@ -109,10 +110,6 @@ const homeStyles = StyleSheet.create({
         width: 13,
         borderWidth: 3,
         borderColor: appTheme.text
-    },
-    completedBar: {
-        backgroundColor: appTheme.warning,
-        borderColor: appTheme.warning
     },
     generatePasswordSection: {
         marginTop: 0,
