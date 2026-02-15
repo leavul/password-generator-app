@@ -24,8 +24,7 @@ const homeStyles = StyleSheet.create({
         justifyContent: 'space-between'
     },
     passwordText: {
-        fontSize: 24,
-        fontWeight: '700',
+        fontSize: 28,
         color: appTheme.text
     },
     lengthSection: {
@@ -33,15 +32,15 @@ const homeStyles = StyleSheet.create({
     },
     lengthHeader: {
         flexDirection: 'row',
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
+        alignItems: 'center'
     },
     lengthTitle: {
         fontSize: 20,
         color: appTheme.text
     },
     lengthNumber: {
-        fontSize: 24,
-        fontWeight: '700',
+        fontSize: 28,
         color: appTheme.primary
     },
     optionsSection: {
@@ -66,11 +65,11 @@ const homeStyles = StyleSheet.create({
         alignItems: 'center'
     },
     optionText: {
-        fontSize: 20,
+        fontSize: 18,
         color: appTheme.text
     },
     strengthSection: {
-        paddingVertical: 24,
+        paddingVertical: 16,
         paddingHorizontal: 20,
         marginTop: 20,
         backgroundColor: appTheme.background,
@@ -82,8 +81,7 @@ const homeStyles = StyleSheet.create({
     },
     strengthTitle: {
         color: appTheme.textMuted,
-        fontSize: 16,
-        fontWeight: '700',
+        fontSize: 18,
     },
     strengthRight: {
         flexDirection: 'row',
@@ -93,7 +91,6 @@ const homeStyles = StyleSheet.create({
     strengthText: {
         color: appTheme.text,
         fontSize: 18,
-        fontWeight: '700',
     },
     barContainer: {
         flexDirection: 'row',
@@ -113,7 +110,7 @@ const homeStyles = StyleSheet.create({
         width: '100%',
         backgroundColor: appTheme.primary,
         marginTop: 24,
-        paddingVertical: 24,
+        paddingVertical: 20,
         paddingHorizontal: 20,
         justifyContent: 'center',
         alignItems: 'center'
@@ -125,10 +122,12 @@ const homeStyles = StyleSheet.create({
     },
     btnText: {
         color: appTheme.background,
-        fontSize: 18,
-        fontWeight: '700',
+        fontSize: 20,
     },
-    appText: {}
+    appText: {
+        fontFamily: 'RobotoMono-Bold',
+        letterSpacing: -0.3
+    }
 
 })
 

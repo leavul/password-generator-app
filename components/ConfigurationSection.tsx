@@ -42,7 +42,7 @@ export default function ConfigurationSection() {
             {/* length section */}
             <View style={homeStyles.lengthSection}>
                 <View style={homeStyles.lengthHeader}>
-                    <AppText style={homeStyles.lengthTitle}>Character Length</AppText>
+                    <AppText style={[homeStyles.lengthTitle]}>Character Length</AppText>
                     <AppText style={homeStyles.lengthNumber}>{characterLength}</AppText>
                 </View>
                 <Slider
@@ -99,7 +99,7 @@ export default function ConfigurationSection() {
             {/* strength section */}
             <View style={homeStyles.strengthSection}>
                 <View style={homeStyles.strengthHeader}>
-                    <AppText style={homeStyles.strengthTitle}>STRENGTH</AppText>
+                    <AppText style={homeStyles.strengthTitle}>STRENGTH:</AppText>
                     <View style={homeStyles.strengthRight}>
                         <AppText style={homeStyles.strengthText}>MEDIUM</AppText>
                         <View style={homeStyles.barContainer}>

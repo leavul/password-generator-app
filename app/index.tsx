@@ -16,7 +16,7 @@ export default function Index() {
       <SafeAreaView>
         <AppText style={homeStyles.title}>Password Generator</AppText>
 
-        < PasswordSection />
+        <PasswordSection />
 
         <ConfigurationSection />
       </SafeAreaView>
