@@ -21,7 +21,8 @@ const homeStyles = StyleSheet.create({
     },
     passwordContainer: {
         flexDirection: 'row',
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
+        alignItems: 'center'
     },
     passwordText: {
         fontSize: 28,
