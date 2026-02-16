@@ -16,7 +16,7 @@ const GeneratePasswordButton = ({ onPressGeneratePassword, disabled }: GenerateP
             homeStyles.generatePasswordSection,
             disabled && homeStyles.disabledBtn
         ]}>
-            <TouchableOpacity disabled activeOpacity={0.6} onPress={onPressGeneratePassword}>
+            <TouchableOpacity disabled={disabled} activeOpacity={0.6} onPress={onPressGeneratePassword}>
                 <View style={homeStyles.btn}>
                     <View style={homeStyles.btnContent}>
                         <AppText style={homeStyles.btnText}>GENERATE</AppText>

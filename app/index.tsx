@@ -1,66 +1,42 @@
 import { appTheme } from "@/assets/styles/appTheme";
 import homeStyles from "@/assets/styles/home.styles";
-import ConfigurationSection from "@/components/ConfigurationSection";
+import ConfigurationSection from "@/components/ConfigurationSection/ConfigurationSection";
 import GeneratePasswordButton from "@/components/GeneratePasswordButton";
 import PasswordSection from "@/components/PasswordSection";
 import AppText from "@/components/ui/AppText";
+import { PasswordCharOptionsType, PasswordCharType } from "@/constants/passwordCharOptions";
+import { calculatePassword } from "@/utils/calculatePassword";
 import { useState } from "react";
 import { StatusBar, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-const UPPERCASE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-const LOWERCASE_CHARS = "abcdefghijklmnopqrstuvwxyz"
-const NUMBER_CHARS = "0123456789"
-const SYMBOL_CHARS = "!@#$%^&*()-_=+[]{};:,.<>/?"
 
 export default function Index() {
 
   const [password, setPassword] = useState<undefined | string>(undefined)
 
-  const [characterLength, setCharacterLength] = useState(12)
+  const [passwordLength, setPasswordLength] = useState(16)
 
-  const [includeUppercase, setIncludeUppercase] = useState(true)
-  const [includeLowercase, setIncludeLowercase] = useState(true)
-  const [includeNumbers, setIncludeNumbers] = useState(true)
-  const [includeSymbols, setIncludeSymbols] = useState(false)
+  const [passwordCharOptions, setPasswordCharOptions] = useState<PasswordCharOptionsType>({
+    uppercase: true,
+    lowercase: true,
+    numbers: true,
+    symbols: true,
+  })
 
-  const options = [includeUppercase, includeLowercase, includeNumbers, includeSymbols]
-  const atLeastOneOptionSelected = options.some(Boolean)
+  const hasSelectedPasswordChar = Object.values(passwordCharOptions).some(Boolean)
+
+  const togglePasswordCharOption = (key: PasswordCharType) => {
+    setPasswordCharOptions(prev => ({ ...prev, [key]: !prev[key] }))
+  }
 
   const generatePassword = () => {
-    const selectedCharSets: string[] = []
-
-    if (includeUppercase) selectedCharSets.push(UPPERCASE_CHARS)
-    if (includeLowercase) selectedCharSets.push(LOWERCASE_CHARS)
-    if (includeNumbers) selectedCharSets.push(NUMBER_CHARS)
-    if (includeSymbols) selectedCharSets.push(SYMBOL_CHARS)
-
-    if (selectedCharSets.length === 0) {
+    if (!hasSelectedPasswordChar) {
       setPassword(undefined)
       return
     }
 
-    const generatedChars: string[] = []
-    const allSelectedChars = selectedCharSets.join("")
-
-    // Guarantee at least one char from every selected option
-    selectedCharSets.forEach((charSet) => {
-      generatedChars.push(charSet[Math.floor(Math.random() * charSet.length)])
-    })
-
-    for (let i = generatedChars.length; i < characterLength; i++) {
-      generatedChars.push(allSelectedChars[Math.floor(Math.random() * allSelectedChars.length)])
-    }
-
-    // Shuffle so required characters are not always at the beginning
-    for (let i = generatedChars.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      const temp = generatedChars[i]
-      generatedChars[i] = generatedChars[j]
-      generatedChars[j] = temp
-    }
-
-    setPassword(generatedChars.join(""))
+    const calculatedPassword = calculatePassword({ passwordCharOptions, characterLength: passwordLength })
+    setPassword(calculatedPassword)
   }
 
   return (
@@ -73,36 +49,28 @@ export default function Index() {
 
         <PasswordSection
           password={password}
-          characterLength={characterLength}
+          passwordLength={passwordLength}
         />
 
         <ConfigurationSection
-          characterLength={characterLength}
-          onChangeCharacterLength={setCharacterLength}
+          passwordLength={passwordLength}
+          onChangeCharacterLength={setPasswordLength}
 
-          includeUppercase={includeUppercase}
-          toggleIncludeUppercase={() => {
-            setIncludeUppercase((prv) => !prv)
-          }}
+          includeUppercase={passwordCharOptions['uppercase']}
+          toggleIncludeUppercase={() => togglePasswordCharOption('uppercase')}
 
-          includeLowercase={includeLowercase}
-          toggleIncludeLowercase={() => {
-            setIncludeLowercase((prv) => !prv)
-          }}
+          includeLowercase={passwordCharOptions['lowercase']}
+          toggleIncludeLowercase={() => togglePasswordCharOption('lowercase')}
 
-          includeNumbers={includeNumbers}
-          toggleIncludeNumbers={() => {
-            setIncludeNumbers((prv) => !prv)
-          }}
+          includeNumbers={passwordCharOptions['numbers']}
+          toggleIncludeNumbers={() => togglePasswordCharOption('numbers')}
 
-          includeSymbols={includeSymbols}
-          toggleIncludeSymbols={() => {
-            setIncludeSymbols((prv) => !prv)
-          }}
+          includeSymbols={passwordCharOptions['symbols']}
+          toggleIncludeSymbols={() => togglePasswordCharOption('symbols')}
         />
 
         <GeneratePasswordButton
-          disabled={!atLeastOneOptionSelected}
+          disabled={!hasSelectedPasswordChar}
           onPressGeneratePassword={generatePassword}
         />
       </SafeAreaView>

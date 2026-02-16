@@ -51,11 +51,11 @@ const homeStyles = StyleSheet.create({
         fontSize: 28,
         color: appTheme.primary
     },
-    optionsSection: {
+    passwordCharOptionsSection: {
         marginVertical: 24,
         gap: 20
     },
-    optionContainer: {
+    passwordCharOptionContainer: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 24
@@ -66,14 +66,14 @@ const homeStyles = StyleSheet.create({
         borderWidth: 3,
         borderColor: appTheme.text
     },
-    enabledBox: {
+    enabledCheckBox: {
         backgroundColor: appTheme.primary,
         borderWidth: 0,
         borderColor: 'transparent',
         justifyContent: 'center',
         alignItems: 'center'
     },
-    optionText: {
+    passwordCharOptionText: {
         fontSize: 18,
         color: appTheme.text
     },

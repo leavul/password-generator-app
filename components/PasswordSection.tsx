@@ -7,9 +7,9 @@ import AppText from './ui/AppText'
 
 interface PasswordSectionProps {
     password: undefined | string
-    characterLength: number
+    passwordLength: number
 }
-export default function PasswordSection({ password, characterLength }: PasswordSectionProps) {
+export default function PasswordSection({ password, passwordLength }: PasswordSectionProps) {
     return (
         <View style={homeStyles.section}>
             <View style={homeStyles.passwordSection}>
@@ -22,7 +22,7 @@ export default function PasswordSection({ password, characterLength }: PasswordS
                         numberOfLines={1}
                         adjustsFontSizeToFit
                     >
-                        {password ?? '*'.repeat(characterLength)}
+                        {password ?? '*'.repeat(passwordLength)}
                     </AppText>
                 </View>
                 {/* I use TouchableOpacity onPress instead of the icon because I prefer its activeOpacity */}
