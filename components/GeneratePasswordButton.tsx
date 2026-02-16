@@ -6,12 +6,17 @@ import { TouchableOpacity, View } from 'react-native'
 import AppText from './ui/AppText'
 
 interface GeneratePasswordButtonProps {
+    disabled: boolean
     onPressGeneratePassword: () => void
 }
-const GeneratePasswordButton = ({ onPressGeneratePassword }: GeneratePasswordButtonProps) => {
+const GeneratePasswordButton = ({ onPressGeneratePassword, disabled }: GeneratePasswordButtonProps) => {
     return (
-        <View style={[homeStyles.section, homeStyles.generatePasswordSection]}>
-            <TouchableOpacity activeOpacity={0.6} onPress={onPressGeneratePassword}>
+        <View style={[
+            homeStyles.section,
+            homeStyles.generatePasswordSection,
+            disabled && homeStyles.disabledBtn
+        ]}>
+            <TouchableOpacity disabled activeOpacity={0.6} onPress={onPressGeneratePassword}>
                 <View style={homeStyles.btn}>
                     <View style={homeStyles.btnContent}>
                         <AppText style={homeStyles.btnText}>GENERATE</AppText>

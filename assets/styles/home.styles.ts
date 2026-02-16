@@ -123,6 +123,9 @@ const homeStyles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center'
     },
+    disabledBtn: {
+        opacity: 0.6
+    },
     btnContent: {
         flexDirection: 'row',
         alignItems: 'center',

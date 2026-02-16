@@ -18,10 +18,14 @@ export default function Index() {
   const [password, setPassword] = useState<undefined | string>(undefined)
 
   const [characterLength, setCharacterLength] = useState(12)
+
   const [includeUppercase, setIncludeUppercase] = useState(true)
   const [includeLowercase, setIncludeLowercase] = useState(true)
   const [includeNumbers, setIncludeNumbers] = useState(true)
   const [includeSymbols, setIncludeSymbols] = useState(false)
+
+  const options = [includeUppercase, includeLowercase, includeNumbers, includeSymbols]
+  const atLeastOneOptionSelected = options.some(Boolean)
 
   const generatePassword = () => {
     const selectedCharSets: string[] = []
@@ -97,7 +101,10 @@ export default function Index() {
           }}
         />
 
-        <GeneratePasswordButton onPressGeneratePassword={generatePassword} />
+        <GeneratePasswordButton
+          disabled={!atLeastOneOptionSelected}
+          onPressGeneratePassword={generatePassword}
+        />
       </SafeAreaView>
     </View>
   );
