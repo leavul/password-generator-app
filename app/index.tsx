@@ -1,6 +1,6 @@
 import { appTheme } from "@/assets/styles/appTheme";
 import homeStyles from "@/assets/styles/home.styles";
-import ConfigurationSection from "@/components/ConfigurationSection/ConfigurationSection";
+import ConfigurationSection from "@/components/configurationSection/ConfigurationSection";
 import GeneratePasswordButton from "@/components/GeneratePasswordButton";
 import PasswordSection from "@/components/PasswordSection";
 import AppText from "@/components/ui/AppText";
