@@ -4,7 +4,7 @@ import ConfigurationSection from "@/components/ConfigurationSection/Configuratio
 import GeneratePasswordButton from "@/components/GeneratePasswordButton";
 import PasswordSection from "@/components/PasswordSection";
 import AppText from "@/components/ui/AppText";
-import { PasswordCharOptionsType, PasswordCharType } from "@/constants/passwordCharOptions";
+import { PasswordCharKeyType, PasswordCharOptionsType } from "@/constants/passwordCharOptions";
 import { calculatePassword } from "@/utils/calculatePassword";
 import { useState } from "react";
 import { StatusBar, View } from "react-native";
@@ -25,7 +25,7 @@ export default function Index() {
 
   const hasSelectedPasswordChar = Object.values(passwordCharOptions).some(Boolean)
 
-  const togglePasswordCharOption = (key: PasswordCharType) => {
+  const togglePasswordCharOption = (key: PasswordCharKeyType) => {
     setPasswordCharOptions(prev => ({ ...prev, [key]: !prev[key] }))
   }
 
@@ -55,18 +55,8 @@ export default function Index() {
         <ConfigurationSection
           passwordLength={passwordLength}
           onChangeCharacterLength={setPasswordLength}
-
-          includeUppercase={passwordCharOptions['uppercase']}
-          toggleIncludeUppercase={() => togglePasswordCharOption('uppercase')}
-
-          includeLowercase={passwordCharOptions['lowercase']}
-          toggleIncludeLowercase={() => togglePasswordCharOption('lowercase')}
-
-          includeNumbers={passwordCharOptions['numbers']}
-          toggleIncludeNumbers={() => togglePasswordCharOption('numbers')}
-
-          includeSymbols={passwordCharOptions['symbols']}
-          toggleIncludeSymbols={() => togglePasswordCharOption('symbols')}
+          passwordCharOptions={passwordCharOptions}
+          togglePasswordCharOption={(option: PasswordCharKeyType) => togglePasswordCharOption(option)}
         />
 
         <GeneratePasswordButton

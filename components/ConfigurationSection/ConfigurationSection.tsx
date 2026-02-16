@@ -1,4 +1,5 @@
 import homeStyles from '@/assets/styles/home.styles';
+import { PasswordCharKeyType, PasswordCharOptionLabels, PasswordCharOptionsType } from '@/constants/passwordCharOptions';
 import { View } from 'react-native';
 import PasswordCharOption from './PasswordCharOption';
 import PasswordLengthSlider from './PasswordLengthSlider';
@@ -7,42 +8,17 @@ import PasswordStrengthCard from './PasswordStrengthCard';
 interface ConfigurationSectionProps {
     passwordLength: number
     onChangeCharacterLength: (number: number) => void
-
-    includeUppercase: boolean
-    toggleIncludeUppercase: () => void
-
-    includeLowercase: boolean
-    toggleIncludeLowercase: () => void
-
-    includeNumbers: boolean
-    toggleIncludeNumbers: () => void
-
-    includeSymbols: boolean
-    toggleIncludeSymbols: () => void
+    passwordCharOptions: PasswordCharOptionsType
+    togglePasswordCharOption: (option: PasswordCharKeyType) => void
 }
 export default function ConfigurationSection({
     passwordLength,
     onChangeCharacterLength,
-
-    includeUppercase,
-    toggleIncludeUppercase,
-
-    includeLowercase,
-    toggleIncludeLowercase,
-
-    includeNumbers,
-    toggleIncludeNumbers,
-
-    includeSymbols,
-    toggleIncludeSymbols,
+    passwordCharOptions,
+    togglePasswordCharOption
 }: ConfigurationSectionProps) {
 
-    const enabledOptionsCount = [
-        includeUppercase,
-        includeLowercase,
-        includeNumbers,
-        includeSymbols,
-    ].filter(Boolean).length
+    const enabledOptionsCount = Object.values(passwordCharOptions).filter(Boolean).length
 
     return (
         // configuration section
@@ -55,33 +31,18 @@ export default function ConfigurationSection({
 
             {/* password char options */}
             <View style={homeStyles.passwordCharOptionsSection}>
-                {/* include uppercase */}
-                <PasswordCharOption
-                    label='Include Uppercase Letters'
-                    isEnabled={includeUppercase}
-                    onPress={toggleIncludeUppercase}
-                />
 
-                {/* include lowercase */}
-                <PasswordCharOption
-                    label='Include Lowercase Letters'
-                    isEnabled={includeLowercase}
-                    onPress={toggleIncludeLowercase}
-                />
-
-                {/* include numbers */}
-                <PasswordCharOption
-                    label='Include Numbers'
-                    isEnabled={includeNumbers}
-                    onPress={toggleIncludeNumbers}
-                />
-
-                {/* include symbols */}
-                <PasswordCharOption
-                    label='Include Symbols'
-                    isEnabled={includeSymbols}
-                    onPress={toggleIncludeSymbols}
-                />
+                {(Object.keys(passwordCharOptions) as PasswordCharKeyType[]).map((option: PasswordCharKeyType) => {
+                    const label = PasswordCharOptionLabels[option]
+                    return (
+                        <PasswordCharOption
+                            key={option}
+                            label={label}
+                            isEnabled={passwordCharOptions[option]}
+                            onPress={() => togglePasswordCharOption(option)}
+                        />
+                    )
+                })}
             </View>
 
             {/* password strength card */}
