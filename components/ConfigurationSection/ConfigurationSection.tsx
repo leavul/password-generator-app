@@ -2,18 +2,18 @@ import homeStyles from '@/assets/styles/home.styles';
 import { PasswordCharKeyType, PasswordCharOptionLabels, PasswordCharOptionsType } from '@/constants/passwordCharOptions';
 import { View } from 'react-native';
 import PasswordCharOption from './PasswordCharOption';
-import PasswordLengthSlider from './PasswordLengthSlider';
+import PasswordLengthSection from './PasswordLengthSection';
 import PasswordStrengthCard from './PasswordStrengthCard';
 
 interface ConfigurationSectionProps {
     passwordLength: number
-    onChangeCharacterLength: (number: number) => void
+    onChangePasswordLength: (value: number) => void
     passwordCharOptions: PasswordCharOptionsType
     togglePasswordCharOption: (option: PasswordCharKeyType) => void
 }
 export default function ConfigurationSection({
     passwordLength,
-    onChangeCharacterLength,
+    onChangePasswordLength,
     passwordCharOptions,
     togglePasswordCharOption
 }: ConfigurationSectionProps) {
@@ -24,9 +24,9 @@ export default function ConfigurationSection({
         // configuration section
         <View style={homeStyles.section}>
             {/* password length slider */}
-            <PasswordLengthSlider
+            <PasswordLengthSection
                 passwordLength={passwordLength}
-                onChangeCharacterLength={onChangeCharacterLength}
+                onChangePasswordLength={onChangePasswordLength}
             />
 
             {/* password char options */}

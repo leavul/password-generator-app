@@ -54,7 +54,7 @@ export default function Index() {
 
         <ConfigurationSection
           passwordLength={passwordLength}
-          onChangeCharacterLength={setPasswordLength}
+          onChangePasswordLength={setPasswordLength}
           passwordCharOptions={passwordCharOptions}
           togglePasswordCharOption={(option: PasswordCharKeyType) => togglePasswordCharOption(option)}
         />
