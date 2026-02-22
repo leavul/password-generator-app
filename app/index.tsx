@@ -5,38 +5,37 @@ import GeneratePasswordButton from "@/components/GeneratePasswordButton";
 import PasswordSection from "@/components/PasswordSection";
 import AppText from "@/components/ui/AppText";
 import { PasswordCharKeyType, PasswordCharOptionsType } from "@/constants/passwordCharOptions";
-import { calculatePassword } from "@/utils/calculatePassword";
+import { generatePassword } from "@/utils/generatePassword";
 import { useState } from "react";
 import { StatusBar, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
 
-  const [password, setPassword] = useState<undefined | string>(undefined)
+  const [generatedPassword, setGeneratedPassword] = useState<undefined | string>(undefined)
 
-  const [passwordLength, setPasswordLength] = useState(16)
+  const [lengthOfPasswordToGenerate, setLengthOfPasswordToGenerate] = useState(16)
 
-  const [passwordCharOptions, setPasswordCharOptions] = useState<PasswordCharOptionsType>({
-    uppercase: true,
-    lowercase: true,
-    numbers: true,
-    symbols: true,
+  const [selectedPasswordCharOptions, setSelectedPasswordCharOptions] = useState<PasswordCharOptionsType>({
+    hasLowercase: true,
+    hasUppercase: true,
+    hasNumbers: true,
+    hasSymbols: true,
   })
-
-  const hasSelectedPasswordChar = Object.values(passwordCharOptions).some(Boolean)
+  const hasSelectedPasswordChar = Object.values(selectedPasswordCharOptions).some(Boolean)
 
   const togglePasswordCharOption = (key: PasswordCharKeyType) => {
-    setPasswordCharOptions(prev => ({ ...prev, [key]: !prev[key] }))
+    setSelectedPasswordCharOptions(prev => ({ ...prev, [key]: !prev[key] }))
   }
 
-  const generatePassword = () => {
+  const handleGeneratePassword = () => {
     if (!hasSelectedPasswordChar) {
-      setPassword(undefined)
+      setGeneratedPassword(undefined)
       return
     }
 
-    const calculatedPassword = calculatePassword({ passwordCharOptions, characterLength: passwordLength })
-    setPassword(calculatedPassword)
+    const generatedPassword = generatePassword({ selectedPasswordCharOptions, lengthOfPasswordToGenerate })
+    setGeneratedPassword(generatedPassword)
   }
 
   return (
@@ -48,20 +47,20 @@ export default function Index() {
         <AppText style={homeStyles.title}>Password Generator</AppText>
 
         <PasswordSection
-          password={password}
-          passwordLength={passwordLength}
+          password={generatedPassword}
+          passwordLength={lengthOfPasswordToGenerate}
         />
 
         <ConfigurationSection
-          passwordLength={passwordLength}
-          onChangePasswordLength={setPasswordLength}
-          passwordCharOptions={passwordCharOptions}
+          lengthOfPasswordToGenerate={lengthOfPasswordToGenerate}
+          onChangeLengthOfPasswordToGenerate={setLengthOfPasswordToGenerate}
+          selectedPasswordCharOptions={selectedPasswordCharOptions}
           togglePasswordCharOption={(option: PasswordCharKeyType) => togglePasswordCharOption(option)}
         />
 
         <GeneratePasswordButton
           disabled={!hasSelectedPasswordChar}
-          onPressGeneratePassword={generatePassword}
+          onPressGeneratePassword={handleGeneratePassword}
         />
       </SafeAreaView>
     </View>

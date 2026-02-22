@@ -6,15 +6,15 @@ import { View } from 'react-native'
 import AppText from '../ui/AppText'
 
 interface PasswordLengthSectionProps {
-    passwordLength: number,
-    onChangePasswordLength: (number: number) => void
+    lengthOfPasswordToGenerate: number,
+    onChangeLengthOfPasswordToGenerate: (number: number) => void
 }
-export default function PasswordLengthSection({ passwordLength, onChangePasswordLength }: PasswordLengthSectionProps) {
+export default function PasswordLengthSection({ lengthOfPasswordToGenerate, onChangeLengthOfPasswordToGenerate }: PasswordLengthSectionProps) {
     return (
         <View style={homeStyles.lengthSection}>
             <View style={homeStyles.lengthHeader}>
                 <AppText style={[homeStyles.lengthTitle]}>PASSWORD LENGTH:</AppText>
-                <AppText style={homeStyles.lengthNumber}>{passwordLength}</AppText>
+                <AppText style={homeStyles.lengthNumber}>{lengthOfPasswordToGenerate}</AppText>
             </View>
             <Slider
                 minimumValue={0}
@@ -24,8 +24,8 @@ export default function PasswordLengthSection({ passwordLength, onChangePassword
                 minimumTrackTintColor={appTheme.primary}
                 maximumTrackTintColor={appTheme.background}
                 thumbTintColor={appTheme.text}
-                value={passwordLength}
-                onValueChange={onChangePasswordLength}
+                value={lengthOfPasswordToGenerate}
+                onValueChange={onChangeLengthOfPasswordToGenerate}
             />
         </View>
     )

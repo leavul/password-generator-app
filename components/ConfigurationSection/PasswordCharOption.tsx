@@ -5,6 +5,7 @@ import React from 'react'
 import { TouchableOpacity, View } from 'react-native'
 import AppText from '../ui/AppText'
 
+
 interface PasswordCharOption {
     label: string
     isEnabled: boolean

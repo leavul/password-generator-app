@@ -1,44 +1,40 @@
 import homeStyles from '@/assets/styles/home.styles';
 import { PasswordCharKeyType, PasswordCharOptionLabels, PasswordCharOptionsType } from '@/constants/passwordCharOptions';
 import { View } from 'react-native';
-import PasswordCharOption from './PasswordCharOption';
-import PasswordLengthSection from './PasswordLengthSection';
-import PasswordStrengthCard from './PasswordStrengthCard';
+import { PasswordCharOption, PasswordLengthSection, PasswordStrengthCard } from '.';
 
 interface ConfigurationSectionProps {
-    passwordLength: number
-    onChangePasswordLength: (value: number) => void
-    passwordCharOptions: PasswordCharOptionsType
+    lengthOfPasswordToGenerate: number,
+    onChangeLengthOfPasswordToGenerate: (value: number) => void
+    selectedPasswordCharOptions: PasswordCharOptionsType
     togglePasswordCharOption: (option: PasswordCharKeyType) => void
 }
 export default function ConfigurationSection({
-    passwordLength,
-    onChangePasswordLength,
-    passwordCharOptions,
+    lengthOfPasswordToGenerate,
+    onChangeLengthOfPasswordToGenerate,
+    selectedPasswordCharOptions,
     togglePasswordCharOption
 }: ConfigurationSectionProps) {
-
-    const enabledOptionsCount = Object.values(passwordCharOptions).filter(Boolean).length
 
     return (
         // configuration section
         <View style={homeStyles.section}>
             {/* password length slider */}
             <PasswordLengthSection
-                passwordLength={passwordLength}
-                onChangePasswordLength={onChangePasswordLength}
+                lengthOfPasswordToGenerate={lengthOfPasswordToGenerate}
+                onChangeLengthOfPasswordToGenerate={onChangeLengthOfPasswordToGenerate}
             />
 
             {/* password char options */}
             <View style={homeStyles.passwordCharOptionsSection}>
 
-                {(Object.keys(passwordCharOptions) as PasswordCharKeyType[]).map((option: PasswordCharKeyType) => {
+                {(Object.keys(selectedPasswordCharOptions) as PasswordCharKeyType[]).map((option: PasswordCharKeyType) => {
                     const label = PasswordCharOptionLabels[option]
                     return (
                         <PasswordCharOption
                             key={option}
                             label={label}
-                            isEnabled={passwordCharOptions[option]}
+                            isEnabled={selectedPasswordCharOptions[option]}
                             onPress={() => togglePasswordCharOption(option)}
                         />
                     )
@@ -47,8 +43,8 @@ export default function ConfigurationSection({
 
             {/* password strength card */}
             <PasswordStrengthCard
-                enabledOptionsCount={enabledOptionsCount}
-                passwordLength={passwordLength}
+                lengthOfPasswordToGenerate={lengthOfPasswordToGenerate}
+                selectedPasswordCharOptions={selectedPasswordCharOptions}
             />
         </View >
     )
