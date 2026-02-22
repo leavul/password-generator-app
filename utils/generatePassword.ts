@@ -7,17 +7,16 @@ type GeneratePasswordPasswordProps = {
 export const generatePassword = ({ selectedPasswordCharOptions, lengthOfPasswordToGenerate }: GeneratePasswordPasswordProps): undefined | string => {
     const selectedCharSets: string[] = []
 
-    if (selectedPasswordCharOptions.hasLowercase) selectedCharSets.push(LOWERCASE_CHARS)
-    if (selectedPasswordCharOptions.hasUppercase) selectedCharSets.push(UPPERCASE_CHARS)
-    if (selectedPasswordCharOptions.hasNumbers) selectedCharSets.push(NUMBER_CHARS)
     if (selectedPasswordCharOptions.hasSymbols) selectedCharSets.push(SYMBOL_CHARS)
+    if (selectedPasswordCharOptions.hasNumbers) selectedCharSets.push(NUMBER_CHARS)
+    if (selectedPasswordCharOptions.hasUppercase) selectedCharSets.push(UPPERCASE_CHARS)
+    if (selectedPasswordCharOptions.hasLowercase) selectedCharSets.push(LOWERCASE_CHARS)
 
     if (selectedCharSets.length === 0) return undefined
 
     if (lengthOfPasswordToGenerate < selectedCharSets.length) return undefined
 
     const generatedChars: string[] = []
-    const allSelectedChars = selectedCharSets.join("")
 
     // Guarantee at least one char from every selected option
     selectedCharSets.forEach((charSet) => {
@@ -25,7 +24,8 @@ export const generatePassword = ({ selectedPasswordCharOptions, lengthOfPassword
     })
 
     for (let i = generatedChars.length; i < lengthOfPasswordToGenerate; i++) {
-        generatedChars.push(allSelectedChars[Math.floor(Math.random() * allSelectedChars.length)])
+        const charSet = selectedCharSets[i % selectedCharSets.length]
+        generatedChars.push(charSet[Math.floor(Math.random() * charSet.length)])
     }
 
     // Shuffle so required characters are not always at the beginning
